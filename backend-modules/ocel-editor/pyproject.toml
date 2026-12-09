@@ -5,9 +5,7 @@ readme = "README.md"
 description = "A module for creating new OCELs from OCELs"
 authors = [{ name = "Görkem-Emre Öztürk" }]
 requires-python = ">=3.11"
-dependencies = [
-  "ocelescope-backend>=0.13.0",
-]
+dependencies = ["ocelescope-backend>=0.13.0"]
 
 [project.entry-points."ocelescope_backend.modules"]
 ocelEditor = "ocelescope_module_ocel_editor.module:OcelEditor"

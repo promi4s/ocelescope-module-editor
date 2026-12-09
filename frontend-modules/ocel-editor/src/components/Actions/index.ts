@@ -6,11 +6,11 @@ import { MergeObjects } from "./MergeObjects";
 import { ActivityRename, ObjectTypeRename } from "./TypeRename";
 
 export const ACTION_KINDS: StepKinds<EditAction> = {
-	"rename-object-type": ObjectTypeRename,
-	"rename-activity": ActivityRename,
-	"add-objects": AddObjects,
-	"add-events": AddEvents,
-	"add-e2o": AddE2O,
-	"add-o2o": AddO2O,
-	"merge-objects": MergeObjects,
+  "rename-object-type": ObjectTypeRename,
+  "rename-activity": ActivityRename,
+  "add-objects": AddObjects,
+  "add-events": AddEvents,
+  "add-e2o": AddE2O,
+  "add-o2o": AddO2O,
+  "merge-objects": MergeObjects,
 };

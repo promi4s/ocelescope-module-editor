@@ -19,10 +19,7 @@ members = ["backend-modules/*"]
 ocelescope-module-ocel-editor = { workspace = true }
 
 [dependency-groups]
-dev = [
-    "pyright>=1.1.414",
-    "ruff>=0.17.1",
-]
+dev = ["pyright>=1.1.414", "ruff>=0.17.1"]
 
 [tool.ruff]
 target-version = "py311"

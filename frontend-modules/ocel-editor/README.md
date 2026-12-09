@@ -16,11 +16,11 @@ so the module needs to live in a pnpm workspace with that config dependency
 
 ## Scripts
 
-| Script | What it does |
-| --- | --- |
-| `pnpm run build` | Regenerates the API client and builds the module into `dist/`. |
-| `pnpm run dev` | Rebuilds on changes. |
-| `pnpm run typecheck` | Type-checks the module. |
+| Script               | What it does                                                   |
+| -------------------- | -------------------------------------------------------------- |
+| `pnpm run build`     | Regenerates the API client and builds the module into `dist/`. |
+| `pnpm run dev`       | Rebuilds on changes.                                           |
+| `pnpm run typecheck` | Type-checks the module.                                        |
 
 ## Updating from the template
 

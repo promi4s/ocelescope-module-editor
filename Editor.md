@@ -61,12 +61,12 @@
 
   - Object Type / Activity Input:
     - Select a existing object type | acitivity
-    - Write a new  type
+    - Write a new type
 
 - **How it works:**
 
   - ids that are already in the log are ignored.
-  - Using ocel mapping allows to additionally add a type and timestampe using ("ocel:activity"| "ocel:otype") for type and  ("ocel:timestamp") for a timestamp
+  - Using ocel mapping allows to additionally add a type and timestampe using ("ocel:activity"| "ocel:otype") for type and ("ocel:timestamp") for a timestamp
 
     - The type and activity input in that case are fallthroughs
 
