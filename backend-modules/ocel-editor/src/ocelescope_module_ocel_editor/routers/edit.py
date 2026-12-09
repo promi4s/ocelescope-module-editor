@@ -1,5 +1,3 @@
-"""The pipeline as views: previews, and saving the result as an OCEL."""
-
 import json
 from typing import Annotated
 
@@ -29,7 +27,6 @@ def create_editor_view(
     name: str,
     temporary: bool = False,
 ) -> SessionView:
-    """The log as ``pipeline`` leaves it, as a view of ``handle``'s original log."""
     try:
         with Resources(session) as resources:
             return handle.create_view(

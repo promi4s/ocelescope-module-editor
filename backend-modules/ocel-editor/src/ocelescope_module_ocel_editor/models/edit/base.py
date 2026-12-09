@@ -14,15 +14,6 @@ BATCH_SIZE = 100_000
 
 
 class Resources:
-    """The session's resources, as the steps of one :class:`OCELView` read them.
-
-    A table is stored in the view the first time a step reads it, so a view
-    reading a resource stays valid once the resource is closed. Resources are
-    opened as they are first read and closed with :meth:`close` -- after the
-    view is built. One instance serves one view: the relations it hands out
-    live in that view's catalog.
-    """
-
     def __init__(self, session: "Session | None"):
         self._session = session
         self._open = ExitStack()
@@ -45,7 +36,6 @@ class Resources:
         resource_class: type[TabularResource],
         table: str,
     ) -> str:
-        """``table`` of the session's resource ``id``, as a relation to read from."""
         if (id, table) not in self._tables:
             if id not in self._resources:
                 if self._session is None:
@@ -62,13 +52,10 @@ class Resources:
 
 class EditorActionBase(BaseResponse, ABC):
     @abstractmethod
-    def build(self, step: Step, resources: Resources) -> None:
-        """Set, on ``step``, the tables this action changes the log by."""
+    def build(self, step: Step, resources: Resources) -> None: ...
 
 
 class Edit(ViewOperation):
-    """``action`` as a step of an :class:`OCELView`, reading ``resources``."""
-
     def __init__(self, action: EditorActionBase, resources: Resources):
         self.action = action
         self.resources = resources

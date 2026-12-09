@@ -20,7 +20,6 @@ EntityType = Literal["object", "event"]
 
 
 def attributes(ocel: OCEL, entity_type: EntityType, types: list[str]) -> list[str]:
-    """The attributes entities of ``types`` carry, or any entity when empty."""
     if entity_type == "object":
         otype = ident(OTYPE_COL)
         return [

@@ -1,13 +1,9 @@
 packages:
   - app
   - frontend-modules/*
-# Wait a day before installing newly published dependencies (protects against
-# broken or compromised releases), but take new Ocelescope releases right away.
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - "@ocelescope/*"
-# `pnpm run` only warns about outdated dependencies instead of installing them,
-# so `pnpm run add:module` works before `pnpm run sync`.
 verifyDepsBeforeRun: warn
 allowBuilds:
   core-js: true
@@ -16,3 +12,7 @@ allowBuilds:
   sharp: true
 configDependencies:
   "@ocelescope/pnpm-plugin-catalog": latest
+catalog:
+  oxfmt: 0.81.0
+  oxlint: 1.96.0
+  oxlint-tsgolint: 7.0.2009

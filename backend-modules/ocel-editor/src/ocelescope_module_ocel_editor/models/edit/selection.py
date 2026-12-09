@@ -44,7 +44,6 @@ def selection_condition(
     type_column: str,
     alias: str = "",
 ) -> str:
-    """SQL that is true for the rows of ``table`` that ``selection`` picks."""
     if isinstance(selection, TypeSelection):
         return in_list(f"{alias}{ident(type_column)}", selection.names)
     if isinstance(selection, IdSelection):

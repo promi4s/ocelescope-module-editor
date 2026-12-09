@@ -1,5 +1,3 @@
-"""OCEL mappings made from files."""
-
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Annotated

@@ -71,15 +71,15 @@ uv add "ocelescope-backend>=<version>" "ocelescope-module-ocel>=<version>"
 
 ## Scripts
 
-| Script | What it does |
-| --- | --- |
-| `pnpm run add:module` / `add:backend` / `add:frontend` | Adds a module (see above). |
-| `pnpm run sync` | Full setup: backend then frontend. |
-| `pnpm run dev` | Runs the backend and frontend together. |
-| `pnpm run dev:modules` | Watch-rebuild local frontend modules while editing them. |
-| `pnpm run build:modules` | Builds local frontend modules (regenerates their API clients). |
-| `pnpm run docker` | Builds and runs the app (backend + frontend) in Docker. |
-| `pnpm run docker:down` | Stops the Docker containers. |
+| Script                                                 | What it does                                                   |
+| ------------------------------------------------------ | -------------------------------------------------------------- |
+| `pnpm run add:module` / `add:backend` / `add:frontend` | Adds a module (see above).                                     |
+| `pnpm run sync`                                        | Full setup: backend then frontend.                             |
+| `pnpm run dev`                                         | Runs the backend and frontend together.                        |
+| `pnpm run dev:modules`                                 | Watch-rebuild local frontend modules while editing them.       |
+| `pnpm run build:modules`                               | Builds local frontend modules (regenerates their API clients). |
+| `pnpm run docker`                                      | Builds and runs the app (backend + frontend) in Docker.        |
+| `pnpm run docker:down`                                 | Stops the Docker containers.                                   |
 
 ## Docker
 

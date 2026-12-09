@@ -5,4 +5,4 @@ api_module: ocelEditor
 author: Görkem-Emre Öztürk
 description: A module for creating new OCELs from OCELs
 module_label: Ocel Editor
-npm_package: '@ocelescope/ocel-editor'
+npm_package: "@ocelescope/ocel-editor"

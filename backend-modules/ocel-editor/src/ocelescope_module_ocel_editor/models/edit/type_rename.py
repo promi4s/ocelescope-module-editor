@@ -58,7 +58,6 @@ class AttributeTypeName(BaseResponse):
         return self
 
     def renamed(self, selected: str, value: str, current: str) -> str:
-        """SQL for the new type of a row, given its ``value`` of the attribute."""
         fallback = (
             literal(self.fallback_name)
             if self.missing == "fallback" and self.fallback_name
@@ -77,7 +76,6 @@ NewTypeName = Annotated[StaticTypeName | AttributeTypeName, Field(discriminator=
 def rename_static(
     step: Step, table: str, column: str, selected: str, new_name: StaticTypeName
 ) -> None:
-    """Set ``column`` of ``table`` to the static name where ``selected`` holds."""
     column = ident(column)
 
     step[table] = f"""
@@ -140,7 +138,6 @@ class ObjectTypeRename(EditorActionBase):
 
     @staticmethod
     def _drop_dangling(step: Step) -> None:
-        """Drop what belongs to objects no longer in the objects table."""
         oid = ident(OID_COL)
         kept = step.materialize(
             "kept_objects", f"SELECT {oid} FROM {step[OBJECTS_TABLE]}"
@@ -191,7 +188,6 @@ class ActivityRename(EditorActionBase):
 
     @staticmethod
     def _drop_dangling(step: Step) -> None:
-        """Drop what belongs to events no longer in the events table."""
         eid = ident(EID_COL)
         kept = step.materialize(
             "kept_events", f"SELECT {eid} FROM {step[EVENTS_TABLE]}"

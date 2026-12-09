@@ -34,19 +34,15 @@ class MappingEntities(BaseResponse):
     kind: Literal["mapping"]
     mapping_id: str
     ids_only: bool = False
-    """Read only the ids from the mapping, and ignore its other columns."""
 
 
 NewEntities = Annotated[IdEntities | MappingEntities, Field(discriminator="kind")]
 
 
 class _Column(NamedTuple):
-    """A column the new rows need besides their id."""
-
     name: str
     sql_type: str
-    value: str | None
-    """The value entered for rows the mapping gives none; ``None`` if not entered."""
+    fallback: str | None
 
 
 def add_entities(
@@ -57,12 +53,6 @@ def add_entities(
     id_column: str,
     columns: list[_Column],
 ) -> None:
-    """Add new rows to ``table``, one per id of ``entities``.
-
-    A column takes the mapping's value, or the entered one where the mapping
-    has none; with neither, nothing is added. Rows still missing a value, ids the log already has, and ids
-    listed with different values are skipped.
-    """
     key = ident(id_column)
 
     if isinstance(entities, IdEntities):
@@ -78,10 +68,10 @@ def add_entities(
         )
 
     values = []
-    for name, sql_type, entered in columns:
+    for name, sql_type, fallback in columns:
         column = ident(name)
         mapped = f"TRY_CAST({column} AS {sql_type})" if name in available else None
-        given = f"CAST({literal(entered)} AS {sql_type})" if entered else None
+        given = f"CAST({literal(fallback)} AS {sql_type})" if fallback else None
         if mapped and given:
             value = f"COALESCE({mapped}, {given})"
         elif mapped or given:
@@ -113,7 +103,6 @@ class AddObjects(EditorActionBase):
     type: Literal["add-objects"]
     entities: NewEntities
     object_type: str | None = Field(default=None, min_length=1)
-    """The type of new objects the mapping gives no ``ocel:type``."""
 
     def build(self, step: Step, resources: Resources) -> None:
         add_entities(
@@ -132,15 +121,13 @@ class AddEvents(EditorActionBase):
     type: Literal["add-events"]
     entities: NewEntities
     activity: str | None = Field(default=None, min_length=1)
-    """The activity of new events the mapping gives no ``ocel:activity``."""
     timestamp: datetime | None = None
-    """The time of new events the mapping gives no ``ocel:timestamp``."""
 
     def build(self, step: Step, resources: Resources) -> None:
         timestamp = None
         if self.timestamp is not None:
             moment = self.timestamp
-            if moment.tzinfo is not None:  # the log stores naive UTC times
+            if moment.tzinfo is not None:
                 moment = moment.astimezone(UTC).replace(tzinfo=None)
             timestamp = moment.isoformat(sep=" ")
 

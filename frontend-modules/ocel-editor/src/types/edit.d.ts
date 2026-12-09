@@ -8,7 +8,7 @@ export type EditActionType = NonNullable<EditAction["type"]>;
 export type EditActionOf<T extends EditActionType> = StepOf<EditAction, T>;
 
 export type ActionErrors<T extends EditActionType> = StepErrors<
-	EditActionOf<T>
+  EditActionOf<T>
 >;
 
 export type ActionPanel<T extends EditActionType> = StepPanel<EditActionOf<T>>;
