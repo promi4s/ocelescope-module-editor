@@ -42,7 +42,7 @@ NewEntities = Annotated[IdEntities | MappingEntities, Field(discriminator="kind"
 class _Column(NamedTuple):
     name: str
     sql_type: str
-    value: str | None
+    fallback: str | None
 
 
 def add_entities(
@@ -68,10 +68,10 @@ def add_entities(
         )
 
     values = []
-    for name, sql_type, entered in columns:
+    for name, sql_type, fallback in columns:
         column = ident(name)
         mapped = f"TRY_CAST({column} AS {sql_type})" if name in available else None
-        given = f"CAST({literal(entered)} AS {sql_type})" if entered else None
+        given = f"CAST({literal(fallback)} AS {sql_type})" if fallback else None
         if mapped and given:
             value = f"COALESCE({mapped}, {given})"
         elif mapped or given:

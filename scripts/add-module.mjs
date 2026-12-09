@@ -35,6 +35,12 @@ const run = (command, args) => {
 const copier = (part, dir, extraArgs) =>
   run("uvx", ["copier", "copy", ...extraArgs, TEMPLATES[part], dir]);
 
+const moduleIdentifier = (packageName) =>
+  `${packageName
+    .replace(/^@[^/]+\//, "")
+    .replace(/[^A-Za-z0-9]+(.)/g, (_, c) => c.toUpperCase())
+    .replace(/^[^A-Za-z]/, (c) => `m${c}`)}Module`;
+
 const [kind, ...rest] = process.argv.slice(2);
 const parts = {
   module: ["backend", "frontend"],
@@ -121,10 +127,7 @@ if (parts.includes("frontend")) {
   };
   writeFileSync(APP_TSCONFIG, `${JSON.stringify(tsconfig, null, 2)}\n`);
 
-  const identifier = `${name
-    .replace(/^@[^/]+\//, "")
-    .replace(/[^A-Za-z0-9]+(.)/g, (_, c) => c.toUpperCase())
-    .replace(/^[^A-Za-z]/, (c) => `m${c}`)}Module`;
+  const identifier = moduleIdentifier(name);
   let config = readFileSync(APP_CONFIG, "utf8");
   const lastImport = [...config.matchAll(/^import .*;$/gm)].at(-1);
   const modulesList = /(modules:\s*\[)([^\]]*?)(,?\s*)\]/;

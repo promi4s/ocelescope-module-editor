@@ -75,7 +75,11 @@ const EntitiesInput = ({
 const fromMappingValues = (entities: Entities) =>
   entities.kind === "mapping" && !entities.idsOnly;
 
-const fromMapping = (entities: Entities, entity: string, column: string) =>
+const mappingFallbackHint = (
+  entities: Entities,
+  entity: string,
+  column: string,
+) =>
   fromMappingValues(entities)
     ? `Each ${entity} takes the mapping's ${column}; this is for those without one. Left empty, those are skipped`
     : undefined;
@@ -141,7 +145,7 @@ const AddObjectsPanel: ActionPanel<"add-objects"> = ({
         radius={0}
         label="Object type"
         placeholder="Existing or new"
-        description={fromMapping(step.entities, "object", "ocel:type")}
+        description={mappingFallbackHint(step.entities, "object", "ocel:type")}
         data={sortedKeys(counts)}
         value={step.objectType ?? ""}
         onChange={(objectType) =>
@@ -172,7 +176,11 @@ const AddEventsPanel: ActionPanel<"add-events"> = ({
         radius={0}
         label="Activity"
         placeholder="Existing or new"
-        description={fromMapping(step.entities, "event", "ocel:activity")}
+        description={mappingFallbackHint(
+          step.entities,
+          "event",
+          "ocel:activity",
+        )}
         data={sortedKeys(counts)}
         value={step.activity ?? ""}
         onChange={(activity) =>
@@ -184,7 +192,11 @@ const AddEventsPanel: ActionPanel<"add-events"> = ({
         type="datetime-local"
         step={1}
         label="Timestamp"
-        description={fromMapping(step.entities, "event", "ocel:timestamp")}
+        description={mappingFallbackHint(
+          step.entities,
+          "event",
+          "ocel:timestamp",
+        )}
         value={step.timestamp ?? ""}
         onChange={(e) =>
           onChange({ ...step, timestamp: e.currentTarget.value || null })
