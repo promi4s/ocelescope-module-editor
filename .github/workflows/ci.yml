@@ -42,6 +42,7 @@ jobs:
               - 'backend-modules/**'
               - 'frontend-modules/**'
               - '.oxlintrc.json'
+              - 'scripts/**'
               - '.oxfmtrc.json'
               - '**/package.json'
               - '**/tsconfig*.json'

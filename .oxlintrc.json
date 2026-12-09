@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "react", "unicorn", "oxc", "import", "jsx-a11y"],
+  "jsPlugins": ["./scripts/oxlint-plugin.mjs"],
   "categories": {
     "correctness": "warn"
   },
@@ -24,6 +25,7 @@
         ]
       }
     ],
+    "ocelescope/no-narrating-comments": "error",
     "typescript/no-base-to-string": "off",
     "jsx-a11y/no-autofocus": "off",
     "typescript/no-floating-promises": "error",
