@@ -16,3 +16,9 @@ allowBuilds:
   sharp: true
 configDependencies:
   "@ocelescope/pnpm-plugin-catalog": latest
+# Tooling that the Ocelescope catalog does not cover; versions follow the main
+# Ocelescope repo.
+catalog:
+  oxfmt: 0.81.0
+  oxlint: 1.96.0
+  oxlint-tsgolint: 7.0.2009
