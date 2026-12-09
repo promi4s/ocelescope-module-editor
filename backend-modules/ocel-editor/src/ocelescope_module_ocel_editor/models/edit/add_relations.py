@@ -52,8 +52,6 @@ Relations = Annotated[MappingRelations | RelationPairs, Field(discriminator="kin
 
 
 class _Entities(NamedTuple):
-    """A table of entities a relation points at."""
-
     table: str
     id_column: str
     type_column: str
@@ -64,12 +62,6 @@ _OBJECTS = _Entities(OBJECTS_TABLE, OID_COL, OTYPE_COL)
 
 
 class _AddRelations(EditorActionBase, ABC):
-    """Add relations to the log, leaving out those it already has.
-
-    A relation is the same when its source, target and qualifier are. Only
-    relations between entities still in the log at this step are added.
-    """
-
     table: ClassVar[str]
     qualifier_column: ClassVar[str]
     source_column: ClassVar[str]
@@ -79,10 +71,8 @@ class _AddRelations(EditorActionBase, ABC):
 
     relations: Relations
     qualifier: str = Field(min_length=1)
-    """The qualifier of the new relations; a mapping's own take precedence over it."""
 
     def _candidates(self, step: Step, resources: Resources) -> str:
-        """The relations to add, under the columns of the table."""
         source, target = ident(self.source_column), ident(self.target_column)
         qualifier = ident(self.qualifier_column)
 

@@ -50,7 +50,6 @@ class MergeObjects(EditorActionBase):
     copy_from: str | None = None
     copy_at: Literal["start", "end"] = "start"
     qualifier: str | None = None
-    """The qualifier of the new object's event relations, if any."""
 
     def build(self, step: Step, resources: Resources) -> None:
         self._check_ids(step)
@@ -76,7 +75,6 @@ class MergeObjects(EditorActionBase):
             raise ValueError(f"The object to copy from is gone: {self.copy_from}")
 
     def _members(self, step: Step, resources: Resources) -> str:
-        """Store the oids of the objects to merge."""
         oid = ident(OID_COL)
         condition = selection_condition(
             step, resources, self.objects, OBJECTS_TABLE, OID_COL, OTYPE_COL

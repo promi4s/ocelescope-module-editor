@@ -1,15 +1,4 @@
 #!/usr/bin/env node
-// Adds a module from the Copier module templates and registers it with the
-// app and the uv workspace.
-//
-// Usage:
-//   pnpm run add:module <folder>     # backend-modules/<folder> + frontend-modules/<folder>
-//   pnpm run add:backend <folder>    # backend-modules/<folder>
-//   pnpm run add:frontend <folder>   # frontend-modules/<folder>
-//
-// Extra arguments are passed to `copier copy` (e.g. --defaults, --data key=value).
-// Set OCELESCOPE_BACKEND_TEMPLATE / OCELESCOPE_FRONTEND_TEMPLATE to use another
-// template (e.g. a local checkout).
 import { spawnSync } from "node:child_process";
 import {
   existsSync,
@@ -91,7 +80,6 @@ if (parts.includes("backend")) {
   const name = readFileSync(`${backendDir}/pyproject.toml`, "utf8").match(
     /^name = "(.+)"$/m,
   )[1];
-  // Adds the member to the root pyproject.toml with `{ workspace = true }`.
   run("uv", ["add", "--no-sync", name]);
   added.push(`backend:  ${backendDir} (${name})`);
 }
@@ -100,8 +88,6 @@ if (parts.includes("frontend")) {
   const extraArgs = [...rest];
   let tmp;
   if (parts.includes("backend")) {
-    // Reuse the backend's answers so both halves share name, description and
-    // author, and the API client targets that backend module by default.
     tmp = mkdtempSync(join(tmpdir(), "add-module-"));
     const shared = readFileSync(`${backendDir}/.copier-answers.yml`, "utf8")
       .split("\n")
@@ -128,7 +114,6 @@ if (parts.includes("frontend")) {
   );
   writeFileSync(APP_PACKAGE, `${JSON.stringify(pkg, null, "\t")}\n`);
 
-  // Resolve the module to its sources, so `next dev` picks up changes without a rebuild.
   const tsconfig = JSON.parse(readFileSync(APP_TSCONFIG, "utf8"));
   tsconfig.compilerOptions.paths = {
     ...tsconfig.compilerOptions.paths,
@@ -136,19 +121,16 @@ if (parts.includes("frontend")) {
   };
   writeFileSync(APP_TSCONFIG, `${JSON.stringify(tsconfig, null, 2)}\n`);
 
-  // e.g. @instance/ocel-stats -> ocelStatsModule
   const identifier = `${name
     .replace(/^@[^/]+\//, "")
     .replace(/[^A-Za-z0-9]+(.)/g, (_, c) => c.toUpperCase())
     .replace(/^[^A-Za-z]/, (c) => `m${c}`)}Module`;
   let config = readFileSync(APP_CONFIG, "utf8");
   const lastImport = [...config.matchAll(/^import .*;$/gm)].at(-1);
-  // The `modules: [...]` list (up to its closing bracket).
   const modulesList = /(modules:\s*\[)([^\]]*?)(,?\s*)\]/;
   if (lastImport && modulesList.test(config)) {
     config = config.replace(modulesList, (_, open, items, trailing) => {
       if (!items.trim()) return `${open}${identifier}${trailing}]`;
-      // Multi-line lists get the new entry on its own line.
       const indent = items.match(/\n([ \t]*)[^\n]*$/)?.[1];
       const separator = indent === undefined ? ", " : `,\n${indent}`;
       return `${open}${items}${separator}${identifier}${trailing}]`;

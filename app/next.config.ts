@@ -3,7 +3,6 @@ import type { NextConfig } from "next";
 
 const apiBase = process.env.EXTERNAL_API_BASE_URL ?? "http://localhost:8000";
 
-// Local frontend modules (`workspace:` dependencies) are compiled from source.
 const { dependencies } = JSON.parse(readFileSync("package.json", "utf8"));
 const localModules = Object.entries<string>(dependencies)
   .filter(([, version]) => version.startsWith("workspace:"))

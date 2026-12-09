@@ -14,7 +14,6 @@ import { useMemo, useState } from "react";
 
 const SEARCH_DELAY_MS = 300;
 
-/** `Omit` that keeps a union a union, so single and multiple selection stay apart. */
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
   ? Omit<T, K>
   : never;
@@ -24,16 +23,12 @@ export type IdPickerProps = DistributiveOmit<
   "options" | "search" | "onSearch" | "total" | "loading" | "error"
 > & {
   ocelId: string;
-  /** The view of the steps before; `null` for the original log. */
   viewId: string | null;
   entityType: "object" | "event";
-  /** How many ids a search turns up. */
   limit?: number;
 };
 
 /**
- * The ids of a log's objects or events, as the steps before leave it.
- *
  * Stands in for core's `ObjectPicker` / `EventPicker`, which take a `viewId`
  * but don't read from it (`@ocelescope/core` 0.13.0); it can go once they do.
  */

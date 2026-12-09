@@ -72,17 +72,14 @@ const EntitiesInput = ({
   </Stack>
 );
 
-/** Whether the values come from the mapping, with the entered ones as fallbacks. */
 const fromMappingValues = (entities: Entities) =>
   entities.kind === "mapping" && !entities.idsOnly;
 
-/** How an entered value relates to the mapping's own column. */
 const fromMapping = (entities: Entities, entity: string, column: string) =>
   fromMappingValues(entities)
     ? `Each ${entity} takes the mapping's ${column}; this is for those without one. Left empty, those are skipped`
     : undefined;
 
-/** What a summary shows for a value: the mapping's, the entered one, or both. */
 const valueName = (
   entities: Entities,
   value: string | null | undefined,
@@ -116,7 +113,6 @@ const entitiesProblem = (entities: Entities) =>
       ? undefined
       : "Enter at least one id";
 
-/** What is missing for a value the ids need and a mapping can fill in. */
 const valueProblem = (
   entities: Entities,
   value: string | null | undefined,

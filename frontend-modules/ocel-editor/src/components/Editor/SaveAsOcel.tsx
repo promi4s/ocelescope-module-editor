@@ -13,7 +13,6 @@ import { useSaveAsOcel } from "../../api/ocelEditor";
 import { apiError } from "../../lib/apiError";
 import type { EditAction } from "../../types/edit";
 
-/** Adds the log as `pipeline` leaves it to the session as an OCEL of its own. */
 export const SaveAsOcel = ({
   ocelId,
   pipeline,

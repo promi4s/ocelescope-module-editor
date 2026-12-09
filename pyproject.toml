@@ -3,7 +3,6 @@ name = "ocelescope-instance"
 version = "0.1.0"
 description = "An Ocelescope instance: the published backend host plus local modules"
 requires-python = ">=3.11"
-# `pnpm run add:backend` adds local backend modules here.
 dependencies = [
   "ocelescope-backend>=0.13.0",
   "ocelescope-module-filter>=0.13.0",
@@ -25,13 +24,10 @@ dev = ["pre-commit>=4.6.2", "pyright>=1.1.414", "ruff>=0.17.1"]
 target-version = "py311"
 
 [tool.ruff.lint]
-# pycodestyle, pyflakes, isort, pyupgrade, bugbear, simplify
 select = ["E", "F", "I", "UP", "B", "SIM"]
-# The formatter owns line length; long SQL lines in f-strings are fine
 ignore = ["E501"]
 
 [tool.ruff.lint.flake8-bugbear]
-# FastAPI declares parameters through calls in their defaults
 extend-immutable-calls = ["fastapi.Query", "fastapi.Depends", "fastapi.Body"]
 
 [tool.pyright]

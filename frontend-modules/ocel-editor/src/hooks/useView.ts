@@ -6,8 +6,6 @@ import { useRegisterView } from "../api/ocelEditor";
 import { apiError } from "../lib/apiError";
 import type { EditAction } from "../types/edit";
 
-/** The view of the log as `steps` leave it: `null` for the original log,
- * `undefined` while it is being registered or could not be. */
 export const useView: UseView<EditAction> = (ocelId, steps) => {
   const { data, error } = useRegisterView(ocelId, steps, {
     query: {

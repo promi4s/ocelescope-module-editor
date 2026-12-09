@@ -12,8 +12,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   git \
   && rm -rf /var/lib/apt/lists/*
 
-# Install the published dependencies (ocelescope-backend, etc.) without the
-# local workspace members so this layer stays cached across module changes.
 RUN --mount=type=cache,target=/root/.cache/uv \
   --mount=type=bind,source=uv.lock,target=uv.lock \
   --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
@@ -22,7 +20,6 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 COPY pyproject.toml uv.lock /app/
 COPY backend-modules /app/backend-modules
 
-# Install the local backend modules on top of the cached dependency layer.
 RUN --mount=type=cache,target=/root/.cache/uv \
   uv sync --frozen --no-dev --all-packages
 

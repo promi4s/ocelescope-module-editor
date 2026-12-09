@@ -1,5 +1,3 @@
-"""What the editor's inputs offer, read from the log or one of its views."""
-
 from fastapi import APIRouter, Query
 from ocelescope_backend.app.dependencies import ApiOcel
 

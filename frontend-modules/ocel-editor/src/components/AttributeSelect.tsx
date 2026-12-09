@@ -3,7 +3,6 @@ import { viewParams } from "@ocelescope/core";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useAttributes } from "../api/ocelEditor";
 
-/** An attribute that entities of `types` carry in the view `viewId`, or any entity's. */
 export const AttributeSelect = ({
   ocelId,
   entityType,
