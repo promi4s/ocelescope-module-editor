@@ -21,7 +21,8 @@
     "format": "uv run ruff format . && oxfmt",
     "typecheck": "uv run pyright && pnpm -r run typecheck",
     "check": "uv run ruff check . && uv run ruff format --check . && oxfmt --check && oxlint --type-aware && pnpm run typecheck",
-    "fix": "uv run ruff check --fix . && uv run ruff format . && oxfmt && oxlint --type-aware --fix"
+    "fix": "uv run ruff check --fix . && uv run ruff format . && oxfmt && oxlint --type-aware --fix",
+    "init": "pnpm run sync && uv run pre-commit install"
   },
   "devDependencies": {
     "oxfmt": "catalog:",
